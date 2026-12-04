@@ -1,1 +1,11 @@
 # JOUR389Wvibecoding
+
+# I wanted to take a crack at developing a pretty basic portal where I can upload posts from the Valley Breeze's social media and get it to reformat it for other social media platforms. My conversation with ChatGPT that gave me the base files for this: https://chatgpt.com/share/e/6b1306f5-ad78-832e-b340-ebd4cda405eb
+
+# I pulled in three posts for this: the apartment post and the Christmas tree post, each of which were on Facebook, and the pie post, which was part of an Instagram carousel. Theoreticaly, the carousel is the sort of thing that can have images all get combined for a collage on Facebook; that's a step beyond what I figured I'd be able to run in this, though. I wanted to see if I would first have success going 1:1.
+
+# It took ChatGPT about 7.5 minutes to come up with this website, which was really good-looking, but trying it out with the two Facebook pictures and directly comparing the two images and captions, it really didn't change anything. That was a bummer. I wanted to see if I could get it to have the capabilities of doing more, so I enlisted the Copilot within workspaces to try to give me a hand.
+
+# I attempted to make some tweaks within this process that satisfied me a little more. It took a long time for the AI to try to figure this out, something around 6.5 minutes, I think potentially because I challenged it to keep everything in-house and not use an API key (realistically, API keys are probably a bridge too far for the people of the Valley Breeze to cross were they to hypothetically listen to me.)
+
+# In the end, the only tweak that it made to the apartment image on the second go was getting rid of the Valley Breeze logo in the top-right corner and replacing it with some stupid looking condensed tag. So this didn't do what I wanted. My big takeaway is that there's most likely a lot of value in using API keys if I'm going to create things for the Breeze to use, I haven't figure out if that will be part of how I go about my final. 

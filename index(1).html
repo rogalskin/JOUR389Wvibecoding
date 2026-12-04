@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ed">
+  <meta name="description" content="Reformat captions and photos for Facebook, Twitter/X, and Instagram in your browser.">
+  <title>Post Shift — Social post formatter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#" aria-label="Post Shift home">
+        <span class="mark" aria-hidden="true"><i></i><i></i></span>
+        Post<span>Shift</span>
+      </a>
+      <nav aria-label="Page">
+        <a href="#workspace">Workspace</a>
+        <a href="#format-guide">Format guide <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="hero-label"><span aria-hidden="true"></span> SOCIAL POST FORMATTER</p>
+        <h1 id="hero-title">One post.<br><em>Three platforms.</em></h1>
+        <p>Review platform-ready captions and image text suggestions before applying any changes.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <i class="orbit orbit-outer"></i><i class="orbit orbit-inner"></i>
+        <i class="art-spark">✦</i><i class="art-dot"></i>
+        <div class="art-card art-card-back"><i></i><i></i></div>
+        <div class="art-card art-card-front">
+          <div class="art-picture"><i></i><i></i><i></i></div>
+          <div class="art-lines"><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="Formatting workspace">
+      <form class="panel compose" id="compose">
+        <div class="panel-heading">
+          <span class="heading-icon compose-icon" aria-hidden="true"></span>
+          <div><h2>Original post</h2><p>Paste a caption, attach files, or add both.</p></div>
+          <button type="button" class="text-button reset-button" id="reset">Clear</button>
+        </div>
+        <div class="form-body">
+          <div class="label-row"><label for="caption">Caption</label><span id="source-count">0 characters</span></div>
+          <textarea id="caption" rows="5" placeholder="Paste your original post here…"></textarea>
+
+          <label class="field-label" for="attachments">Attachments</label>
+          <div class="dropzone" id="dropzone">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <div><strong>Choose files or drag them here</strong><span id="attachment-hint">TXT, JPG, PNG, WebP, or MP4</span></div>
+            <input id="attachments" type="file" multiple aria-describedby="attachment-hint"
+              accept=".txt,.jpg,.jpeg,.png,.webp,.mp4,text/plain,image/jpeg,image/png,image/webp,video/mp4">
+          </div>
+          <ul id="attachment-list" class="attachment-list" aria-label="Attached media" hidden></ul>
+          <p id="file-message" class="file-message" role="status" hidden></p>
+
+          <label class="field-label platform-label" for="platform">Format for</label>
+          <div class="select-wrap">
+            <select id="platform">
+              <option value="instagram">Instagram</option>
+              <option value="facebook">Facebook</option>
+              <option value="x">Twitter/X</option>
+              <option value="all">All three platforms</option>
+            </select>
+          </div>
+          <label class="field-label platform-label" for="seo-keyword">SEO keyword or phrase <span class="optional-label">optional</span></label>
+          <input class="text-input" id="seo-keyword" type="text" maxlength="80" placeholder="e.g. Smithfield RI apartment listings">
+          <p class="field-hint">If it is not already in your caption, this phrase is proposed as a hashtag. Review it before applying.</p>
+          <label class="ocr-option">
+            <input id="image-ocr" type="checkbox" checked>
+            <span><strong>Suggest edits to words in images</strong><small>Reads image text locally in your browser. You can edit each proposed replacement.</small></span>
+          </label>
+          <button class="primary-button" id="format-button" type="submit"><span>Prepare proposals</span><span aria-hidden="true">→</span></button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </div>
+      </form>
+
+      <section class="panel output" aria-labelledby="output-heading">
+        <div class="panel-heading">
+          <span class="heading-icon preview-icon" aria-hidden="true"></span>
+          <div><h2 id="output-heading" tabindex="-1">Review proposals</h2><p>Caption changes are bolded. Nothing is applied until you approve it.</p></div>
+        </div>
+        <div class="preview-body">
+          <div id="empty-preview" class="empty-preview">
+            <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="empty-title">Your preview goes here</p>
+            <p id="empty-message">Add a post and choose a platform to get started.</p>
+          </div>
+          <div id="results" hidden>
+            <div id="result-platforms" class="result-platforms" role="group" aria-label="Formatted versions" hidden></div>
+            <div id="result-view"></div>
+          </div>
+        </div>
+        <p class="preview-footer"><span aria-hidden="true"></span> Files and captions stay in your browser.</p>
+      </section>
+    </section>
+    <span class="sr-only" id="status" role="status"></span>
+
+    <section class="guide" id="format-guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Format guide</h2>
+      <div class="guide-grid">
+        <article>
+          <div class="guide-title"><span class="platform-icon facebook" aria-hidden="true">f</span><h3>Facebook</h3></div>
+          <p>Caption stays as written. Photos keep their shape and are resized if the longest side exceeds 2,048 px.</p>
+        </article>
+        <article>
+          <div class="guide-title"><span class="platform-icon x" aria-hidden="true">𝕏</span><h3>Twitter/X</h3></div>
+          <p>Long captions are split into drafts for a standard 280-character thread. Up to four attachments per draft.</p>
+        </article>
+        <article>
+          <div class="guide-title"><span class="platform-icon instagram" aria-hidden="true"></span><h3>Instagram</h3></div>
+          <p>Feed photos fit within 3:4 to 1.91:1, up to 1,080 px wide. Existing hashtags are grouped at the end of the caption, and captions over 2,200 characters are flagged for editing.</p>
+        </article>
+      </div>
+      <p class="guide-note">Photos are padded where needed to keep the full image visible. Optional English OCR runs in your browser; the OCR library and language data load from public CDNs, but your images are not uploaded. Image text replacements use a visible patch, not background reconstruction.</p>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>Post Shift</span><a href="#workspace">Back to workspace ↑</a></footer>
+</body>
+</html>
